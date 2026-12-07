@@ -7,4 +7,3 @@ printf "sudo members" >> $output;
 printf "\n" >> $output;
 members sudo >> $output;
 sed -i 's/temp/new/' file.txt
-
