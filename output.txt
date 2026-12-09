@@ -1,3 +1,0 @@
-debian:x:1000:1000:debian,,,:/home/debian:/bin/bash
-sudo members
-debian

@@ -16,10 +16,21 @@ sudo chmod 640 /etc/shadow;
 printf "\n" >> $output;
 printf "files here may not be allowed" >> $output;
 printf "\n" >> $output;
-locate *.zip >> $output;
-locate *.mp4 >> $output;
-locate *.mp3 >> $output;
-locate *.ogg >> $output;
-locate *.png >> $output;
-locate *.jpg >> $output;
+sudo locate *.zip >> $output;
+sudo locate *.mp4 >> $output;
+sudo locate *.mp3 >> $output;
+sudo locate *.ogg >> $output;
+sudo locate *.png >> $output;
+sudo locate *.jpg >> $output;
+sudo locate *.py >> $output;
+
+sudo touch /usr/share/pam-configs/faillock
+sudo touch /usr/share/pam-configs/faillock_reset
+sudo touch /usr/share/pam-configs/faillock_notify
+sudo echo "Name: Lockout on failed logins" | sudo tee /usr/share/pam-configs/faillock
+sudo echo "Default: no" | sudo tee -a  /usr/share/pam-configs/faillock
+sudo echo "Priority: 0" | sudo tee -a  /usr/share/pam-configs/faillock
+sudo echo "Auth-Type: Primary" | sudo tee -a  /usr/share/pam-configs/faillock
+sudo echo "Auth:" | sudo tee -a  /usr/share/pam-configs/faillock
+sudo echo "[default=die] pam_faillock.so authfail" | sudo tee -a  /usr/share/pam-configs/faillock
 
