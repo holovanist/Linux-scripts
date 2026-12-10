@@ -16,13 +16,13 @@ sudo chmod 640 /etc/shadow;
 printf "\n" >> $output;
 printf "files here may not be allowed" >> $output;
 printf "\n" >> $output;
-sudo locate *.zip >> $output;
-sudo locate *.mp4 >> $output;
-sudo locate *.mp3 >> $output;
-sudo locate *.ogg >> $output;
-sudo locate *.png >> $output;
-sudo locate *.jpg >> $output;
-sudo locate *.py >> $output;
+sudo locate '*.zip' >> $output;
+sudo locate '*.mp4' >> $output;
+sudo locate '*.mp3' >> $output;
+sudo locate '*.ogg' >> $output;
+sudo locate '*.png' >> $output;
+sudo locate '*.jpg' >> $output;
+sudo locate '*.py' >> $output;
 
 sudo touch /usr/share/pam-configs/faillock
 sudo touch /usr/share/pam-configs/faillock_reset
