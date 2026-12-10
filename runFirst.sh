@@ -16,7 +16,7 @@ members sudo >> $output;
 sudo chmod 640 /etc/shadow;
 printf "\n" >> $output;
 printf "CronTab" >> $output;
-for user in $(getent passwd | cut -f1 -d: ); do echo $user; sudo crontab -u $user -l; done > output.txt;
+for user in $(getent passwd | cut -f1 -d: ); do echo $user; sudo crontab -u $user -l; done >> output.txt;
 
 printf "\n" >> $output;
 printf "files here may not be allowed" >> $output;
