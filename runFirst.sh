@@ -11,11 +11,12 @@ printf "\n" >> $output;
 sudo apt install members;
 sudo apt install ufw;
 sudo apt install libpam-pwquality;
+sudo apt install net-tools;
 members sudo >> $output;
 sudo chmod 640 /etc/shadow;
 printf "\n" >> $output;
 printf "CronTab" >> $output;
-crontab -l;
+for user in $(getent passwd | cut -f1 -d: ); do echo $user; sudo crontab -u $user -l; done > output.txt;
 
 printf "\n" >> $output;
 printf "files here may not be allowed" >> $output;
@@ -66,3 +67,21 @@ sudo echo "Auth-Type: Primary" | sudo tee -a  /usr/share/pam-configs/faillock
 sudo echo "Auth:" | sudo tee -a  /usr/share/pam-configs/faillock
 sudo echo "requisite pam_faillock.so preauth" | sudo tee -a  /usr/share/pa>
 
+sudo ufw deny 20;
+sudo ufw deny 21;
+sudo ufw deny 23;
+sudo ufw logging on;
+printf "\n";
+printf "FIREWALL APPS" >> $output;
+printf "\n";
+sudo ufw applist >> $output;
+printf "all active listening ports" $output;
+ss -antp >> $output;
+netstat -antpu >> $output;
+printf "\n";
+printf "ALL SERVICES";
+service --status-all >> $output;
+printf "\n";
+printf "ALL PROCCESSES";
+printf "\n";
+ps aux >> $output;
