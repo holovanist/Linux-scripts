@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+printf "\n" >> $output;
+printf "files here may not be allowed" >> $output;
+printf "\n" >> $output;
+printf "ZIP_FILES" >> $output;
+printf  "\n" >> $output;
+sudo locate '*.zip' >> $output;
+printf "MP4_FILES" >> $output;
+printf  "\n" >> $output;
+sudo locate '*.mp4' >> $output;
+printf "MP3_FILES" >> $output;
+printf  "\n" >> $output;
+sudo locate '*.mp3' >> $output;
+printf "OGG_FILES" >> $output;
+printf  "\n" >> $output;
+sudo locate '*.ogg' >> $output;
+printf "PNG_FILES" >> $output;
+printf  "\n" >> $output;
+sudo locate '*.png' >> $output;
+printf "JPG_FILES" >> $output;
+printf  "\n" >> $output;
+sudo locate '*.jpg' >> $output;
+printf "ZIP_FILES" >> $output;
+printf  "\n" >> $output;
+sudo locate '*.py' >> $output;
