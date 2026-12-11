@@ -7,6 +7,7 @@ printf "sudo members" >> $output;
 printf "\n" >> $output;
 members sudo >> $output;
 sudo chmod 640 /etc/shadow;
+sudo passwd -l root
 printf "\n" >> $output;
 printf "CronTab" >> $output;
 for user in $(getent passwd | cut -f1 -d: ); do echo $user; sudo crontab -u $user -l; done >> output.txt;
